@@ -1,0 +1,606 @@
+
+/* 全網頁基本設定 */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background-color: #FFFDF9;
+    color: #4D4D4D;
+}
+
+/* 左側快速導覽 */
+.side-nav {
+    position: fixed;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+    z-index: 100;
+}
+
+/* 導覽項目 */
+.nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #4D4D4D;
+}
+
+/* 圓形數字 */
+.nav-number {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 2px solid #66A1CB;
+    background-color: #FFFDF9;
+    color: #66A1CB;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    font-size: 18px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+/* 章節文字 */
+.nav-text {
+    font-size: 16px;
+    color: #4D4D4D;
+    white-space: nowrap;
+    transition: 0.3s;
+}
+
+/* 滑鼠移過 */
+.nav-item:hover .nav-number {
+    background-color: #DCF5FC;
+    transform: scale(1.1);
+}
+
+/* 目前所在段落：藍色圓圈 */
+.nav-item.active .nav-number {
+    background-color: #66A1CB;
+    color: #FFFFFF;
+    border: 2px solid #66A1CB;
+}
+
+/* 目前所在段落的文字 */
+.nav-item.active .nav-text {
+    color: #66A1CB;
+    font-weight: bold;
+}
+
+/* 最上方標題區 */
+header {
+    width: 100%;
+    background-color: #DCF5FC;
+    color: #4D4D4D;
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    padding: 25px 15px;
+}
+
+/* 學生 */
+.student {
+    font-size: 16px;
+    font-weight: normal;
+    margin-top: 8px;
+    color: #4D4D4D;
+}
+
+/* 主要內容區 */
+main {
+    background-color: #FFFDF9;
+    padding: 45px 6%;
+}
+
+/* 每個段落 */
+.section {
+    text-align: center;
+    padding: 30px 0 65px;
+}
+
+/* 段落標題 */
+.section-title {
+    color: #66A1CB;
+    font-size: 40px;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+/* 方框 A */
+.content-box {
+    width: 60%;
+    margin: 30px auto;
+    text-align: left;
+}
+
+/* 小標題 */
+.sub-title {
+    color: #4D4D4D;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+/* 內文 */
+.section-content {
+    color: #4D4D4D;
+    font-size: 20px;
+    line-height: 1.8;
+    text-align: left;
+}
+
+/* 淺藍色補充文字 */
+.sub-text {
+    color: #66A1CB;
+    font-size: 18px;
+    
+    line-height: 1.8;
+    margin: 10px 0;
+}
+
+/* 圖片區域 */
+.image-container {
+    width: 85%;
+    margin: 30px auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+/* 圖片大小 */
+.image-container img {
+    width: 100%;
+    max-width: 600px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* 圖片預留位置 */
+.image-placeholder {
+    width: 23%;
+    min-width: 180px;
+    height: 180px;
+    background-color: #D9D9D9;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #4D4D4D;
+    font-size: 20px;
+}
+
+
+/* 讓滑鼠移到圖片時顯示可點擊 */
+.image-container img.zoomable {
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.image-container img.zoomable:hover {
+    transform: scale(1.03);
+}
+
+/* 放大圖片背景 */
+#imgModal {
+    display: none;
+    position: fixed;
+    z-index: 9999;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.9);
+    justify-content: center;
+    align-items: center;
+}
+
+/* 放大圖片 */
+#modalImg {
+    max-width: 90%;
+    max-height: 85vh;
+    object-fit: contain;
+}
+
+/* 關閉按鈕 */
+.close {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #66A1CB;
+    font-size: 45px;
+    cursor: pointer;
+}
+
+
+.text-link {
+    color: #66A1CB;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.text-link:hover {
+    color: #4D4D4D;
+    text-decoration: underline;
+}
+
+/* 2x2 應用方塊 */
+.application-grid {
+    width: 100%;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    box-sizing: border-box;
+}
+
+/* 外框 */
+.application-card {
+    width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    border: 2px solid #66A1CB;
+    border-radius: 18px;
+    overflow: hidden;
+    background-color: #FFFDF9;
+}
+
+/* 應用名稱 */
+.app-title {
+    background-color: #DCF5FC;
+    color: #4D4D4D;
+    font-size: 22px;
+    font-weight: bold;
+    text-align: center;
+    padding: 15px;
+}
+
+/* 小字說明 */
+.app-content {
+    color: #4D4D4D;
+    font-size: 18px;
+    line-height: 1.8;
+    padding: 20px;
+}
+
+/* 滑鼠移過效果 */
+.application-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(102, 161, 203, 0.2);
+}
+
+/* 手機版改成一欄 */
+@media (max-width: 600px) {
+    .application-grid {
+        width: 90%;
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 段落分隔虛線 */
+.divider {
+    border: none;
+    height: 3px;
+    background: repeating-linear-gradient(
+        to right,
+        #E2BA9B 0px,
+        #E2BA9B 12px,
+        transparent 12px,
+        transparent 22px
+    );
+    margin: 25px 0 35px;
+}
+
+
+/* AI 對話區域 */
+.chat-container {
+    width: 85%;
+    max-width: 850px;
+    margin: 40px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* 對話排列 */
+.chat-row {
+    display: flex;
+    width: 100%;
+}
+
+.chat-row.right {
+    justify-content: flex-end;
+}
+
+.chat-row.left {
+    justify-content: flex-start;
+}
+
+/* 對話框基本設定 */
+.chat-bubble {
+    max-width: 75%;
+    padding: 20px 25px;
+    border-radius: 18px;
+    font-size: 20px;
+    line-height: 1.8;
+    color: #4D4D4D;
+    text-align: left;
+    position: relative;
+}
+
+/* 右邊：使用者對話框 */
+.user-bubble {
+    background-color: #DCF5FC;
+    border-bottom-right-radius: 4px;
+}
+
+/* 左邊：AI對話框 */
+.ai-bubble {
+    background-color: #F3EDE7;
+    border-bottom-left-radius: 4px;
+}
+
+/* 對話者名稱 */
+.chat-name {
+    font-size: 16px;
+    font-weight: bold;
+    color: #66A1CB;
+    margin-bottom: 8px;
+}
+
+/* 摘要內容 */
+.chat-summary {
+    font-size: 20px;
+    line-height: 1.8;
+}
+
+/* 展開完整回答 */
+.chat-details {
+    margin-top: 15px;
+    border-top: 1px dashed #E2BA9B;
+    padding-top: 12px;
+}
+
+/* 展開按鈕 */
+.chat-details summary {
+    color: #66A1CB;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* 隱藏預設三角形 */
+.chat-details summary::-webkit-details-marker {
+    display: none;
+}
+
+/* 箭頭動畫 */
+.chat-details .arrow {
+    transition: transform 0.3s;
+    font-size: 13px;
+}
+
+.chat-details[open] .arrow {
+    transform: rotate(180deg);
+}
+
+/* 完整回答內容 */
+.full-answer {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid #E2BA9B;
+    font-size: 18px;
+    line-height: 1.9;
+    color: #4D4D4D;
+    white-space: pre-line;
+}
+
+
+/* 查證與修正區域 */
+.verification-container {
+    width: 85%;
+    max-width: 850px;
+    margin: 40px auto;
+    text-align: left;
+}
+
+/* 原始內容框 */
+.original-box {
+    background-color: #F3EDE7;
+    border-radius: 15px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* 標題排列 */
+.verify-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 20px;
+    font-weight: bold;
+    color: #4D4D4D;
+    margin-bottom: 15px;
+}
+
+/* 標籤 */
+.verify-label {
+    font-size: 14px;
+    color: #8C7969;
+    background-color: #E8DDD2;
+    padding: 5px 12px;
+    border-radius: 20px;
+}
+
+.verified-label {
+    background-color: #DDF0E5;
+    color: #438B69;
+}
+
+/* 內容文字 */
+.verify-content {
+    font-size: 20px;
+    line-height: 1.9;
+    color: #4D4D4D;
+}
+
+/* 放大鏡按鈕 */
+.search-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 25px auto;
+    padding: 12px 28px;
+    border: 2px solid #66A1CB;
+    border-radius: 30px;
+    background-color: #DCF5FC;
+    color: #66A1CB;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-button:hover {
+    background-color: #66A1CB;
+    color: white;
+}
+
+/* 放大鏡圖示 */
+.search-icon {
+    font-size: 30px;
+    line-height: 1;
+}
+
+/* 查證後內容：一開始隱藏 */
+.verified-box {
+    display: none;
+    background-color: #DCF5FC;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 25px;
+    animation: fadeIn 0.5s ease;
+}
+
+/* 查證說明 */
+.explanation-box {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px dashed #E2BA9B;
+}
+
+.explanation-title {
+    color: #66A1CB;
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.explanation-content {
+    color: #4D4D4D;
+    font-size: 18px;
+    line-height: 1.9;
+}
+
+/* 出現動畫 */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+
+
+
+
+/* 手機版排版 */
+@media (max-width: 600px) {
+
+    header {
+        font-size: 28px;
+    }
+
+    .section-title {
+        font-size: 30px;
+    }
+
+    .section-content {
+        font-size: 18px;
+    }
+
+    .image-container {
+        gap: 15px;
+    }
+
+    .image-container img,
+    .image-placeholder {
+        width: 100%;
+        height: 180px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .chat-container {
+        width: 95%;
+    }
+
+    .chat-bubble {
+        max-width: 90%;
+        padding: 15px 18px;
+        font-size: 17px;
+    }
+
+    .chat-summary {
+        font-size: 17px;
+    }
+
+    .full-answer {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .verification-container {
+        width: 95%;
+    }
+
+    .original-box,
+    .verified-box {
+        padding: 18px;
+    }
+
+    .verify-content {
+        font-size: 17px;
+    }
+
+    .explanation-content {
+        font-size: 16px;
+    }
+}

@@ -1,0 +1,564 @@
+
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Latent Diffusion Model 介紹 111219033 陳婕宜</title>
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+
+<body>
+    <!-- 左側快速導覽 -->
+    <nav class="side-nav">
+
+        <a href="#section1" class="nav-item active">
+            <span class="nav-number">1</span>
+            <span class="nav-text">演算法介紹</span>
+        </a>
+
+        <a href="#section2" class="nav-item">
+            <span class="nav-number">2</span>
+            <span class="nav-text">AI輔助學習</span>
+        </a>
+
+        <a href="#section3" class="nav-item">
+            <span class="nav-number">3</span>
+            <span class="nav-text">查證與修正</span>
+        </a>
+
+        <a href="#section4" class="nav-item">
+            <span class="nav-number">4</span>
+            <span class="nav-text">視覺化說明</span>
+        </a>
+
+        <a href="#section5" class="nav-item">
+            <span class="nav-number">5</span>
+            <span class="nav-text">應用實例</span>
+        </a>
+
+        <a href="#section6" class="nav-item">
+            <span class="nav-number">6</span>
+            <span class="nav-text">心得與反思</span>
+        </a>
+
+    </nav>
+
+    <script src="script.js"></script>
+
+    <!-- 網頁最上方標題 -->
+    <header>
+        Latent Diffusion Model 介紹 
+         <div class="student">111219033 陳婕宜</div>
+    </header>
+
+    <main>
+
+        <!-- 第一段 -->
+        <section class="section" id="section1">
+
+            <div class="section-title">
+                1. 演算法介紹
+            </div>
+            <div class="content-box">
+                <div class="sub-title">
+                    Latent Diffusion Model 是什麼？
+                </div>
+
+                <div class="section-content">
+                    Latent Diffusion Model（LDM，潛在擴散模型）是一種生成式 AI 模型，<br>
+                    傳統 Diffusion Model 是用像素進行運算，而 LDM 會先將圖片像素變成Latent<br>
+                    （Pixel Space：512×512×3（RGB）= Latent Space：64×64×4，需要的空間跟處理的資料量都會變少），<br>
+                    再去去雜訊和生成，所以在生成高解析度圖片時，
+                    LDM 可以降低運算成本跟 GPU 記憶體的需求，但生成的圖片還是維持不錯的品質。
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <div class="sub-title">
+                    LDM 的基本運作流程
+                </div>
+
+                <div class="section-content">
+                    訓練 LDM 時，會先讓模型學會如何透過 Encoder 將圖片壓縮到 Latent Space，再透過 Decoder 還原成原本的圖片，<br>
+                    之後將轉換成 Latent 的訓練圖片逐步增加雜訊，直到看不見原圖全部都是雜訊，<br>
+                    接著將帶有雜訊的 Latent 輸入 U-Net，訓練AI推測哪些是雜訊，並將他們逐步去除，直到還原出有意義的圖片特徵。<br><br>
+                    在生成圖片時，AI 會先隨機產生一組雜訊（Latent Noise），再透過 Text Encoder 理解輸入文字的語意，
+                    並將文字特徵提供給 U-Net ，U-Net 會根據文字描述預測那些是雜訊，逐步去除雜訊，
+                    讓 Latent 逐漸形成符合文字描述的影像特徵，最後透過 Decoder 將 Latent 還原成像素圖片。
+                </div>
+
+                <div class="sub-text">
+                    生成過程有點像是一片星空，原本沒有星座，但人透過觀察，把一些星星連在一起，逐漸形成一個完整的圖案，最後變成某個星座。<br>
+                    Diffusion Model 會從一開始的雜訊出發，透過逐步去除雜訊，慢慢形成有意義的特徵，最後生成一張完整的影像。
+                </div>
+
+                <div class="image-container">
+
+                    <!-- 可以將圖片路徑放在 src 
+                    <div class="image-placeholder">圖片</div>
+                    <div class="image-placeholder">圖片</div>
+                    <div class="image-placeholder">圖片</div>-->
+                    <img src="img/train_LDM1.png" alt="train_LDM">
+                </div>
+
+            </div>
+           
+
+           <div class="content-box">
+                    <div class="sub-title">
+                        LDM 的基本應用
+                    </div>
+
+                    <div class="section-content">
+                        LDM 可以搭配其他文字語意理解、影像辨識模型，完成不同的圖片生成任務，<br>
+                        最有名使用 LDM 的 AI 圖片生成工具叫
+                        <a href="https://stability.ai/stable-image"
+                        target="_blank"
+                        class="text-link">
+                            Stable Diffusion
+                        </a>。
+                    </div>
+
+                    <div class="application-grid">
+
+                        <div class="application-card">
+                            <div class="app-title">文字生成圖片</div>
+                            <div class="app-content">
+                                <div class="image-container">
+                                    <img src="img/use1.jpg" alt="use1">
+                                </div>
+                                輸入文字描述，AI 就會依照內容生成相對應的圖片。
+                            </div>
+                        </div>
+
+                        <div class="application-card">
+                            <div class="app-title">圖片風格轉換</div>
+                            <div class="app-content">
+
+                                <div class="image-container">
+                                    <img src="img/use2.jpg" alt="use2">
+                                </div>
+                                將原本的圖片轉換成不同的藝術風格，例如油畫、動漫或素描風格。
+                            </div>
+                        </div>
+
+                        <div class="application-card">
+                            <div class="app-title">圖片修補</div>
+                            <div class="app-content">
+                                <div class="image-container">
+                                    <img src="img/use3.jpg" alt="use3">
+                                </div>
+                                移除圖片中的特定物件，並根據周圍內容生成缺失區域。
+                            </div>
+                        </div>
+
+                        <div class="application-card">
+                            <div class="app-title">高解析度生成</div>
+                            <div class="app-content">
+                                <div class="image-container">
+                                    <img src="img/use4.jpg" alt="use4">
+                                </div>
+                                根據原始圖片的資訊，推測並生成更細緻的影像內容。
+                            </div>
+                        </div>
+
+                    </div>
+            </div>
+
+        </section>
+
+        <!-- 分隔線 -->
+        <hr class="divider">
+
+        
+        <!-- 第二段：AI輔助學習 -->
+        <section class="section" id="section2">
+
+            <div class="section-title">
+                2. AI輔助學習
+            </div>
+
+            <div class="chat-container">
+
+                <!-- 右邊：使用者對話 -->
+                <div class="chat-row right">
+                    <div class="chat-bubble user-bubble">
+                        <div class="chat-name">我</div>
+                        請用高中生也能理解的方式說明Latent Diffusion Model生成圖片的原理
+                    </div>
+                </div>
+
+                <!-- 左邊：AI摘要及完整內容 -->
+                <div class="chat-row left">
+                    <div class="chat-bubble ai-bubble">
+
+                        <div class="chat-name">chatgpt</div>
+
+                        <div class="chat-summary">
+                            Latent Diffusion Model 是一種 AI 圖片生成技術，透過壓縮圖片、逐步去除雜訊，再還原成符合文字描述的圖片，以減少運算量並提高生成效率。
+                        </div>
+
+                        <!-- 點擊展開完整回答 -->
+                        <details class="chat-details">
+
+                            <summary>
+                                查看完整回答
+                                <span class="arrow">▼</span>
+                            </summary>
+
+                            <div class="full-answer">
+                                **Latent Diffusion Model（潛在擴散模型）**是一種利用 AI 生成圖片的技術，例如 Stable Diffusion。
+
+                                它主要分成三個步驟：
+                                1. 圖片壓縮（Encoder）：將原始圖片壓縮成較小的數據，稱為 Latent（潛在表示），減少運算量。
+                                2. 逐步去噪（Diffusion）：AI 從隨機雜訊開始，參考輸入的文字描述，一步一步預測並移除雜訊，逐漸形成圖片。
+                                3. 圖片還原（Decoder）：將去噪後的潛在資訊還原成完整圖片。
+
+                                簡單來說，Latent Diffusion Model 就是先將圖片資訊壓縮，再透過 AI 逐步去除雜訊，最後還原成符合文字描述的圖片。這種方法能降低運算需求，提高圖片生成效率。
+                            </div>
+
+                        </details>
+
+                    </div>
+                </div>
+
+                <div class="section-content">
+                    在看過關於 LDM 相關的文章與影片後，我只大概了解 LDM 是從雜訊中產生圖片，然後跟傳統的比沒那麼耗能，
+                    但文章中出現很多我不瞭解的單字和公式，讓我覺得有點複雜，
+                    <br>所以我請 chatgpt 用高中生也能聽懂的方式解說 LDM ，之後我將我的理解說給它聽，問它對不對，
+                    發現我原本是覺得 LDM 會先生成一個比較小圖片，去除雜訊後再放大，
+                    但其實是把圖片從 Latent 變成 Pixel ，不是直接把像素放大，<br>
+                    然後 Latent 是數字組成的多維矩陣，轉成像素才會是我們一般看到的圖片。
+                    
+                </div>                             
+
+            </div>
+
+        </section>
+
+    <!-- 分隔線 -->
+        <hr class="divider">    
+
+    <!-- 第三段：查證與修正 -->
+    <section class="section" id="section3">
+
+        <div class="section-title">
+            3. 查證與修正
+        </div>
+
+        <div class="verification-container">
+
+            <!-- 原始內容 -->
+            <div class="original-box">
+                <div class="verify-heading">
+                    <span>原始內容</span>
+                    <!-- <span class="verify-label">查證前</span>-->
+                </div>
+
+                <div class="verify-content">
+                    什麼是 Latent Space（潛在空間）？ <br>
+                    首先，我們要了解一個重要概念：圖片不一定要直接用原本的像素來處理，也可以先轉換成比較精簡的數據。 <br>
+                    例如，一張 512 × 512 像素的圖片，有超過 26 萬個像素，每個像素都包含顏色資訊。 <br>
+                    如果 AI 每次都直接處理這麼多資料，就需要大量的運算資源。 <br>
+                    因此，Latent Diffusion Model 會先使用一種稱為 Encoder（編碼器）的工具，把圖片壓縮成比較小的資料。<br><br>
+                    簡單比喻：<br>
+                    - 原始圖片：一本完整的書。<br>
+                    - Latent Space：書本的重點摘要。<br>
+                    - Decoder：根據摘要重新還原內容。<br>
+                    所以，LDM 並不是直接在原始圖片上去除雜訊，而是先在這個「壓縮後的資訊空間」中進行去噪，最後再還原成圖片。<br><br>
+
+                    記住：Latent Space 就是 AI 用來處理圖片的精簡數據空間。
+                </div>
+            </div>
+
+            <!-- 放大鏡按鈕 -->
+            <button class="search-button" onclick="showVerification()">
+                <span class="search-icon">⌕</span>
+                <span>點擊進行查證</span>
+            </button>
+
+            <!-- 查證後內容 -->
+            <div class="verified-box" id="verifiedContent">
+
+                <div class="verify-heading">
+                    <span>查證後</span>
+                    <!--<span class="verify-label verified-label">
+                        已查證
+                    </span>-->
+                </div>
+
+                <div class="verify-content">
+                    根據
+                    <a href="https://reurl.cc/bq6vqX" target="_blank" class="text-link">
+                        文章1
+                    </a>、
+                    <a href="https://reurl.cc/m7dg77" target="_blank" class="text-link">
+                        文章2
+                    </a>、
+                    <a href="https://vocus.cc/article/68a375e0fd8978000175e538" target="_blank" class="text-link">
+                        文章3
+                    </a>  
+                    內容可以證實訓練生成式模型時，<br>
+                    會先訓練一個 Auto-encoder [Auto-encoder 是一個由兩個子網路組成的神經網路：編碼器 (Encoder) 和解碼器 (Decoder)]，<br>
+                    把原始圖片壓縮到 Latent Space（潛在空間）裡，
+                    將原本圖片每個像素資訊轉換成一個比較小的多維數值陣列，
+                    [原始圖片資料 786,432 個顏色數值（512 × 512 × 3）， Encoder 編碼後 16,384 個潛在數值（4 × 64 × 64）]<br>
+                    讓後續運算集中在資訊最多但維度最少的地方，提高效率。          
+                </div>
+
+                <!-- 查證說明
+                <div class="explanation-box">
+
+                    <div class="explanation-title">
+                        查證說明
+                    </div>
+
+                    <div class="explanation-content">
+                        原文對模型運作空間的描述不夠精確。
+                        查證後可確認，LDM 的主要特色是在
+                        潛在空間執行擴散過程，而不是直接
+                        在原始圖片空間去噪。
+                    </div>
+
+                </div> -->
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- 分隔線 -->
+            <hr class="divider">    
+    <!-- 第四段 -->
+            <section class="section" id="section4">
+
+                <div class="section-title">
+                    4. 視覺化說明
+                </div>
+
+                
+                <div class="content-box">
+
+                    <div class="image-container">
+                        <img src="img/img1.png" alt="img1" class="zoomable" onclick="openImg(this)">
+                    </div>
+
+                    <div class="image-container">
+                        <img src="img/img2.png" alt="img2" class="zoomable" onclick="openImg(this)">
+                    </div>
+
+                </div>
+
+                <!-- 圖片放大視窗 -->
+                <div id="imgModal" onclick="closeImg()">
+                    <span class="close">&times;</span>
+                    <img id="modalImg">
+                </div>               
+                    
+                
+                
+
+            </section>        
+    
+
+    <!-- 分隔線 -->
+            <hr class="divider">    
+    <!-- 第五段 -->
+            <section class="section" id="section5">
+
+                <div class="section-title">
+                    5. 應用實例
+                </div>
+                <div class="content-box">
+                    <div class="sub-title">
+                        Latent Diffusion Model 是什麼？
+                    </div>
+
+                    <div class="section-content">
+                        現在在FB上有一些幫忙修圖的社團，可以上傳照片，向網友們提出修改需求，<br>
+                        其中很多人是使用AI幫忙修復模糊或老舊的照片、更換照片背景和物品、將普通照片換成其他風格，
+                        這些功能都可以透過 LDM 等生成式 AI 技術實現。
+                        <div class="image-container">
+                            <img src="img/FB1.png" alt="FB1">
+                        </div>
+                    </div>
+
+                <!-- 右邊：使用者對話 -->
+                <div class="chat-row right">
+                    <div class="chat-bubble user-bubble">
+                        <div class="chat-name">原PO</div>
+
+                        <div class="image-container">
+                            <img src="img/FB2.png" alt="FB2">
+                        </div>
+
+                    </div>
+                </div>
+                
+                <br>
+
+                <!-- 左邊：AI摘要及完整內容 -->
+                <div class="chat-row left">
+                    <div class="chat-bubble ai-bubble">
+
+                        <div class="chat-name">熱心網友A</div>
+
+                        <div class="chat-summary">
+                            幫你改高清~
+                        </div>
+
+                        <!-- 點擊展開完整回答 -->
+                        <details class="chat-details">
+
+                            <summary>
+                                查看圖片
+                                <span class="arrow">▼</span>
+                            </summary>
+
+                            <div class="full-answer">
+                                
+                                <div class="image-container">
+                                    <img src="img/FB3.png" alt="FB3">
+                                </div>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="chat-row left">
+                    <div class="chat-bubble ai-bubble">
+
+                        <div class="chat-name">熱心網友B</div>
+
+                        <div class="chat-summary">
+                            幫你換個風格~
+                        </div>
+
+                        <!-- 點擊展開完整回答 -->
+                        <details class="chat-details">
+
+                            <summary>
+                                查看圖片
+                                <span class="arrow">▼</span>
+                            </summary>
+
+                            <div class="full-answer">
+                                
+                                <div class="image-container">
+                                    <img src="img/FB4.png" alt="FB4">
+                                </div>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="chat-row left">
+                    <div class="chat-bubble ai-bubble">
+
+                        <div class="chat-name">熱心網友C</div>
+
+                        <div class="chat-summary">
+                            ^^
+                        </div>
+
+                        <!-- 點擊展開完整回答 -->
+                        <details class="chat-details">
+
+                            <summary>
+                                查看圖片
+                                <span class="arrow">▼</span>
+                            </summary>
+
+                            <div class="full-answer">
+                                
+                                <div class="image-container">
+                                    <img src="img/FB5.png" alt="FB5">
+                                </div>
+
+                            </div>
+
+                        </details>
+
+                    </div>
+                </div>
+
+                </div>
+                
+                
+
+            </section> 
+    
+
+    <!-- 分隔線 -->
+            <hr class="divider">    
+    <!-- 第六段 -->
+            <section class="section" id="section6">
+
+                <div class="section-title">
+                    6. 心得與反思
+                </div>
+                <div class="content-box">
+                    <div class="sub-title">
+                        AI 對學習的幫助
+                    </div>
+
+                    <div class="section-content">
+                        AI 可以快速收集並整理網路上的資料，節省了自己查詢、對比資料的時間，<br>
+                        而且可以針對不了解的部分對 AI 提出疑問，它會舉例子或換方式說明，幫助理解。
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="sub-title">
+                        AI 回答的限制
+                    </div>
+
+                    <div class="section-content">
+                        畢竟 AI 不是完美的，還是有可能被奇怪的資料或其他因素影響，<br>
+                        回答出錯誤的答案，所以針對有正確答案的問題還是要先自己了解後，<br>
+                        再用 AI 輔助學習比較好。 <br><br>
+                        另外，我學習過程中原本有請 Gemini 生成一張 LDM 生成圖片的流程圖，<br>
+                        原本覺得看起來不錯，但仔細看很多文字很奇怪，還有錯字，<br>
+                        後來我選擇用 Canva 自己做，所以雖然用 AI 很省時間，但還是要多檢查一下 AI 的答案。
+                        <div class="image-container" >
+                            <img src="img/Gemini_img.jpg" alt="Gemini_img" class="zoomable" onclick="openImg(this)">
+                        </div>                    
+                    </div>
+                </div>
+
+                <div class="content-box">
+                    <div class="sub-title">
+                        心得
+                    </div>
+
+                    <div class="section-content">
+                        因為本身有在畫畫，加上最近越來越多 AI 生成的各種圖片跟影片出現，<br>
+                        一直很好奇 AI 到底是怎麼生成圖片的，經過這次學習，<br>
+                        雖然覺得它公式的部分還是很複雜，但對整個生成原理和流程更了解了，<br>
+                        今後也會努力學習寫出更好的提示詞使用 AI 輔助做各種事。 
+
+                    </div>
+                </div>
+                
+                
+
+            </section>         
+
+
+    </main>
+
+</body>
+</html>
