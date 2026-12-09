@@ -604,3 +604,64 @@ main {
         font-size: 16px;
     }
 }
+
+@media (max-width: 600px) {
+    /*.side-nav {
+        position: fixed;
+        left: 25px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        z-index: 100;
+    }*/
+
+    /* 導覽項目 */
+     /*.nav-item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        text-decoration: none;
+        color: #4D4D4D;
+    }*/
+
+    /* 圓形數字 */
+    .nav-number {
+        width: 28px;
+        height: 28px;
+        
+
+        font-size: 12px;
+        font-weight: bold;
+        transition: 0.3s;
+    }
+
+    /* 章節文字 */
+    .nav-text {
+        font-size: 10px;
+        color: #4D4D4D;
+        white-space: nowrap;
+        transition: 0.3s;
+    }
+
+    /* 滑鼠移過 */
+    .nav-item:hover .nav-number {
+        background-color: #DCF5FC;
+        transform: scale(1.1);
+    }
+
+    /* 目前所在段落：藍色圓圈 */
+    .nav-item.active .nav-number {
+        background-color: #66A1CB;
+        color: #FFFFFF;
+        border: 2px solid #66A1CB;
+    }
+
+    /* 目前所在段落的文字 */
+    .nav-item.active .nav-text {
+        color: #66A1CB;
+        font-weight: bold;
+    }
+   
+}

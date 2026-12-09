@@ -68,8 +68,8 @@
 
                 <div class="section-content">
                     Latent Diffusion Model（LDM，潛在擴散模型）是一種生成式 AI 模型，<br>
-                    傳統 Diffusion Model 是用像素進行運算，而 LDM 會先將圖片像素變成Latent<br>
-                    （Pixel Space：512×512×3（RGB）= Latent Space：64×64×4，需要的空間跟處理的資料量都會變少），<br>
+                    傳統 Diffusion Model 是用像素進行運算，而 LDM 會先將圖片像素變成 Latent<br>
+                    （Pixel Space：512×512×3（RGB）= Latent Space：64×64×4，需要的空間跟處理的資料量都會變少），
                     再去去雜訊和生成，所以在生成高解析度圖片時，
                     LDM 可以降低運算成本跟 GPU 記憶體的需求，但生成的圖片還是維持不錯的品質。
                 </div>
@@ -83,7 +83,7 @@
                 <div class="section-content">
                     訓練 LDM 時，會先讓模型學會如何透過 Encoder 將圖片壓縮到 Latent Space，再透過 Decoder 還原成原本的圖片，<br>
                     之後將轉換成 Latent 的訓練圖片逐步增加雜訊，直到看不見原圖全部都是雜訊，<br>
-                    接著將帶有雜訊的 Latent 輸入 U-Net，訓練AI推測哪些是雜訊，並將他們逐步去除，直到還原出有意義的圖片特徵。<br><br>
+                    接著將帶有雜訊的 Latent 輸入 U-Net，訓練 AI 推測哪些是雜訊，並將他們逐步去除，直到還原出有意義的圖片特徵。<br><br>
                     在生成圖片時，AI 會先隨機產生一組雜訊（Latent Noise），再透過 Text Encoder 理解輸入文字的語意，
                     並將文字特徵提供給 U-Net ，U-Net 會根據文字描述預測那些是雜訊，逐步去除雜訊，
                     讓 Latent 逐漸形成符合文字描述的影像特徵，最後透過 Decoder 將 Latent 還原成像素圖片。
@@ -177,7 +177,7 @@
         <section class="section" id="section2">
 
             <div class="section-title">
-                2. AI輔助學習
+                2. AI 輔助學習
             </div>
 
             <div class="chat-container">
@@ -186,7 +186,7 @@
                 <div class="chat-row right">
                     <div class="chat-bubble user-bubble">
                         <div class="chat-name">我</div>
-                        請用高中生也能理解的方式說明Latent Diffusion Model生成圖片的原理
+                        請用高中生也能理解的方式說明 Latent Diffusion Model 生成圖片的原理
                     </div>
                 </div>
 
@@ -378,8 +378,8 @@
                     </div>
 
                     <div class="section-content">
-                        現在在FB上有一些幫忙修圖的社團，可以上傳照片，向網友們提出修改需求，<br>
-                        其中很多人是使用AI幫忙修復模糊或老舊的照片、更換照片背景和物品、將普通照片換成其他風格，
+                        現在在 FB 上有一些幫忙修圖的社團，可以上傳照片，向網友們提出修改需求，<br>
+                        其中很多人是使用 AI 幫忙修復模糊或老舊的照片、更換照片背景和物品、將普通照片換成其他風格，
                         這些功能都可以透過 LDM 等生成式 AI 技術實現。
                         <div class="image-container">
                             <img src="img/FB1.png" alt="FB1">
